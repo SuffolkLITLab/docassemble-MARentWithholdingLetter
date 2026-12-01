@@ -1,0 +1,245 @@
+include:
+  - docassemble.AssemblyLine:al_package.yml
+  - docassemble.MassAccess:massaccess.yml
+---
+metadata:
+  title: |
+    Tenant Rent Withholding Letter
+  short title: |
+    Rent Withholding Letter
+  authors:
+    - Cherise Barandao
+    - Quinten Steenhuis
+---
+template: interview_short_title
+content: Tell your landlord you plan to withhold rent
+---
+mandatory: True
+code: |
+  interview_metadata # make sure we initialize the object
+  if not defined("interview_metadata['rent_withholding_letter']"):
+    interview_metadata.initializeObject('rent_withholding_letter')
+  interview_metadata['rent_withholding_letter'].update({
+    'title': 'Tenant Rent Withholding Letter',
+    'short title': 'Rent Withholding Letter',
+    'description': 'Tell a Massachusetts landlord about your plan to withhold rent for serious problems.',
+    'original_form': 'https://www.masslegalhelp.org/sites/default/files/2025-04/Form%2012.Rent%20W-holdg%20Ltr%202025.pdf',
+    'allowed courts': [
+      'Boston Municipal Court',
+      'District Court',
+      'Housing Court',
+      'Superior Court',
+    ],
+    'categories': [
+      'Housing',
+    ],
+    'logic block variable': 'rent_withholding_letter',
+    'attachment block variable': 'rent_withholding_letter_attachment',
+    'typical role': 'plaintiff',
+  })
+---
+features:
+  navigation: True
+---
+sections:
+  - review_rent_withholding_letter: Review your answers
+---
+objects:
+  - users: ALPeopleList.using(ask_number=True, target_number=1)
+  - other_parties: ALPeopleList.using(ask_number=True, target_number=1)
+---
+id: interview_order_rent_withholding_letter
+code: |
+  # This is a placeholder to control logic flow in this interview
+  # Set the allowed courts for this interview
+  withhold_qualify_has_problem
+  if not (withhold_housing_type and withhold_qualify_has_problem and withhold_qualify_problem_is_serious and withhold_qualify_problem_not_tenants_fault and withhold_qualify_not_tenants_control and withhold_qualify_landlord_knowledge and withhold_qualify_not_behind_in_rent_before_problem and withhold_qualify_fixable_without_moveout):
+    withholding_kickout
+  withhold_rent_education
+  withhold_suggested_reasonable_time
+  if not (withhold_suggested_landlord_refusing and withhold_suggested_reasonable_time):
+    withholding_kickout
+  nav.set_section('review_rent_withholding_letter')
+  user_role = 'plaintiff'
+  repairs_request_date
+  rent_withholding_conditions
+  set_progress(12.5)
+  # Set the answer file name.
+  set_parts(subtitle=str(users))
+  users[0].address.address
+  set_progress(25.0)
+  other_parties[0]
+  users[0]
+  set_progress(37.5)
+  str(other_parties)
+  other_parties[0].address.address
+  # Save (anonymized) interview statistics.
+  store_variables_snapshot(data={'zip': users[0].address.zip})
+  interview_order_rent_withholding_letter = True
+---
+comment: |
+  This question is used to introduce your interview. Please customize
+id: Tenant Rent Withholding Letter
+continue button field: rent_withholding_letter_intro
+question: |
+  Tell your landlord that you are withholding rent
+subquestion: |
+  This letter tells your landlord that you plan to hold back rent until they make repairs. Your landlord may take you to court. Talk to a tenant lawyer if you are unsure.
+---
+id: should I withhold rent?
+question: |
+  Am I ready to withhold rent?
+subquestion: |
+  For this letter, you must rent a home in Massachusetts. Hotels and motels do not qualify. If you rent in a rooming house, you must have lived there for at least 3 months in a row.
+
+  A judge may decide if you are right or if your landlord is right.
+fields:
+  - Does your home fit the rules above?: withhold_housing_type
+    datatype: yesnoradio
+  - I have a serious problem in my house that needs to be fixed: withhold_qualify_has_problem
+    datatype: yesnoradio
+---
+id: safety and cause
+question: |
+  How does the problem affect your home?
+fields:
+  - Is it a serious {risk to health or safety} for someone who lives there?: withhold_qualify_problem_is_serious
+    datatype: yesnoradio
+  - Did the problem start for reasons outside your control?: withhold_qualify_problem_not_tenants_fault
+    datatype: yesnoradio
+    help: Choose Yes if you did not cause it.
+  - Did it happen without someone in your home or a guest causing it?: withhold_qualify_not_tenants_control
+    datatype: yesnoradio
+terms:
+  risk to health or safety: |
+    A problem may put your health or safety at risk. For example, your home may have no heat in winter. An inspector can tell you what the state housing code requires.
+help:
+  label: |
+    Law about withholding rent
+  content: |
+    Read more on [MassLegalHelp.org](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs)
+---
+id: landlord notice and repairs
+question: |
+  What does your landlord know about the problem?
+fields:
+  - Does your landlord know about the problem?: withhold_qualify_landlord_knowledge
+    datatype: yesnoradio
+  - Were you up to date on rent when your landlord learned about it?: withhold_qualify_not_behind_in_rent_before_problem
+    datatype: yesnoradio
+  - Can they fix the problem while you still live there?: withhold_qualify_fixable_without_moveout
+    datatype: yesnoradio
+    help: Choose Yes if you only need to leave for work to remove or cover dangerous lead.
+---
+id: protecting self with rent withholding
+question: |
+  Protecting yourself when you withhold rent
+subquestion: |
+  Before you hold back rent, consider asking a local housing inspector to visit your home. Keep photos and copies of your repair requests.
+
+  A tenant group or housing lawyer can help you weigh your options. Your landlord may try to evict you. A judge can order you to pay some or all of the rent you hold back. If you can, keep that money in a separate account.
+
+  [Read about your repair options](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs) or [find a tenant lawyer](https://masslrf.org/en/triage/start/housing).
+continue button field: withhold_rent_education
+---
+id: should I withhold rent
+question: |
+  Should I withhold rent?
+subquestion: |
+  Think about when you told your landlord and what they have done since then.
+fields:
+  - My landlord refuses to fix the problem, or they are taking too long to fix it: withhold_suggested_landlord_refusing
+    datatype: yesnoradio
+  - I have given my landlord a {reasonable} amount of time to fix the problem: withhold_suggested_reasonable_time
+    datatype: yesnoradio
+terms:
+  reasonable: |
+    How long a repair can wait depends on the risk to your health or safety. Check any deadline in the inspector’s order.
+---
+id: kickout withholding not right choice
+decoration: bell
+event: withholding_kickout
+question: |
+  Rent withholding may not be the right choice for you.
+subquestion: |
+  Your answers do not fit this letter. You may still have other ways to get repairs. [Read about repair options](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs) or [find legal help](https://masslrf.org/en/triage/start/housing).
+---
+id: Issue s Description
+question: |
+  What problems do you need your landlord to fix?
+subquestion: |
+  Use your own words to describe the problems that you told your landlord about
+  on or before ${ repairs_request_date }.
+fields:
+  - no label: rent_withholding_conditions
+    input type: area
+    rows: 5
+---
+id: Repair Request Date
+question: |
+  When did you tell your landlord that you needed the repairs?
+subquestion: |
+  Write down the best date that you can remember.
+fields:
+  - Best date you recall: repairs_request_date
+    datatype: date
+    max: ${ today() }
+---
+id: landlords name
+question: |
+  What is your landlord's name?
+fields:
+  - Landlord's full name: other_parties[0].name.first
+---
+objects:
+  - rent_withholding_letter_attachment: ALDocument.using(title="Rent Withholding Letter", filename="rent-withholding-letter")
+
+---
+attachment:
+    variable name: rent_withholding_letter_attachment[i]
+    name: Rent Withholding Letter
+    filename: rent-withholding-letter
+    tagged pdf: True
+    docx template file: rent_withholding_letter.docx
+---
+id: rent_withholding_letter review screen
+event: review_rent_withholding_letter
+question: |
+  Edit your answers below
+review:
+  - Edit: rent_withholding_conditions
+    button: |
+      Conditions:
+      > ${ single_paragraph(rent_withholding_conditions) }
+  - Edit: repairs_request_date
+    button: |
+      Date you told your landlord:
+      ${ repairs_request_date }
+  - Edit: users[0].address.address
+    button: |
+      Your address:
+      ${ users[0].address.address }
+  - Edit: withhold_housing_type
+    button: |
+      Your home and the need for repairs
+  - Edit: withhold_qualify_problem_is_serious
+    button: |
+      Safety and who caused the problem
+  - Edit: withhold_qualify_landlord_knowledge
+    button: |
+      Notice to your landlord and rent payments
+  - Edit: withhold_suggested_reasonable_time
+    button: |
+      Time your landlord has had to fix the problem
+  - Edit: other_parties[0].name.first
+    button: |
+      Your landlord:
+      ${ other_parties[0] }
+  - Edit: users[0].name.first
+    button: |
+      Your name:
+      ${ users[0] }
+  - Edit: other_parties[0].address.address
+    button: |
+      Your landlord’s address:
+      ${ other_parties[0].address.address }
