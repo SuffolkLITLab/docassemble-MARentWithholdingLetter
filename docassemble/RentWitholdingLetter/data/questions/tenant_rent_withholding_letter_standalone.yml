@@ -1,4 +1,36 @@
 ---
+metadata:
+  title: Massachusetts rent withholding letter for tenants
+  description: Tell your landlord why you plan to hold back rent for serious problems in your home.
+    Withholding rent can put you at risk of eviction.
+  short title: Rent withholding letter
+  can_I_use_this_form: Use this letter if you rent in Massachusetts. The questions help you check
+    if this letter fits your case.
+  before_you_start: Have your landlord’s address and the date you asked for repairs. List each problem
+    that still needs to be fixed.
+  when_you_are_finished: Send the signed letter to your landlord. Keep a copy. Set the rent money
+    aside in case you need to pay it.
+  form_titles:
+  - Form 12. Rent Withholding Letter
+  LIST_topics:
+  - HO-05-01-00-00
+  - HO-02-04-03-00
+  tags:
+  - HO-05-01-00-00
+  - HO-02-04-03-00
+  authors:
+  - Cherise Barandao
+  - Quinten Steenhuis
+  jurisdiction: NAM-US-US+MA
+  languages:
+  - en
+  help_page_url: https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs
+  help_page_title: Options if your landlord will not make repairs
+  maturity: testing
+  integrated_efiling: false
+  integrated_email_filing: false
+  original_form: https://www.masslegalhelp.org/sites/default/files/2025-04/Form%2012.Rent%20W-holdg%20Ltr%202025.pdf
+---
 include:
   - tenant_rent_withholding_letter.yml
 ---
@@ -8,6 +40,25 @@ code: |
   al_intro_screen 
   Rent_Withholding_Letter_intro
   interview_order_Rent_Withholding_Letter  
+  if not (withhold_housing_type and withhold_qualify_has_problem and withhold_qualify_problem_is_serious
+          and withhold_qualify_problem_not_tenants_fault and withhold_qualify_not_tenants_control
+          and withhold_qualify_landlord_knowledge and withhold_qualify_not_behind_in_rent_before_problem
+          and withhold_qualify_fixable_without_moveout and withhold_suggested_landlord_refusing
+          and withhold_suggested_reasonable_time):
+    withholding_kickout
+  # A changed document needs a new preview and signature.
+  current_signature_answers = [
+    str(users[0]),
+    users[0].address.on_one_line(),
+    str(other_parties[0]),
+    other_parties[0].address.on_one_line(),
+    str(repairs_request_date),
+    rent_withholding_conditions,
+    str(today()),
+  ]
+  if defined("users[0].signature") and (not defined("signed_answers") or current_signature_answers != signed_answers):
+    undefine("users[0].signature", "users[0].typed_signature", "basic_questions_signature_flow", "Rent_Withholding_Letter_preview_question")
+  signed_answers = current_signature_answers
   Rent_Withholding_Letter_preview_question
   basic_questions_signature_flow
   users[0].signature
@@ -22,7 +73,7 @@ continue button field: Rent_Withholding_Letter_preview_question
 question: |
   Review your form before you sign it
 subquestion: |
-  Here is a preview of the form you'll sign on the next page. 
+  Read your letter before you sign. [Change an answer](${ url_action('review_Rent_Withholding_Letter') }).
   
    ${ al_recipient_bundle.as_pdf(key='preview') }
 ---
@@ -30,12 +81,13 @@ progress: 100
 event: download_Rent_Withholding_Letter
 id: download_Rent_Withholding_Letter
 question: |
-  Your form is ready to download and file
+  Your letter is ready to send
 subquestion: |
-  Thank you ${users}. Your form is ready to download and deliver.
-    
+  Send the signed letter to your landlord. Keep a copy and note when you sent it. Set aside the rent in case you need to pay it later.
+
+  [Change an answer](${ url_action('review_Rent_Withholding_Letter') }).
+
   ${ al_user_bundle.download_list_html() }
-  
   ${ al_user_bundle.send_button_html() }
 ---
 code: |
