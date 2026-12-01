@@ -98,24 +98,18 @@ fields:
     datatype: yesnoradio
   - I have a serious problem in my house that needs to be fixed: withhold_qualify_has_problem
     datatype: yesnoradio
-  - The problem is a serious {risk to health or safety} of me or someone who lives with me: withhold_qualify_problem_is_serious
+---
+id: safety and cause
+question: |
+  How does the problem affect your home?
+fields:
+  - Is it a serious {risk to health or safety} for someone who lives there?: withhold_qualify_problem_is_serious
     datatype: yesnoradio
-    show if: withhold_qualify_has_problem
-  - I did not cause the problem: withhold_qualify_problem_not_tenants_fault
+  - Did the problem start for reasons outside your control?: withhold_qualify_problem_not_tenants_fault
     datatype: yesnoradio
-    show if: withhold_qualify_has_problem
-  - The problem was not caused by my guest or someone who lives with me: withhold_qualify_not_tenants_control
+    help: Choose Yes if you did not cause it.
+  - Did it happen without someone in your home or a guest causing it?: withhold_qualify_not_tenants_control
     datatype: yesnoradio
-    show if: withhold_qualify_has_problem
-  - My landlord knows about the problem: withhold_qualify_landlord_knowledge
-    datatype: yesnoradio
-    show if: withhold_qualify_has_problem
-  - My landlord learned about the problem at a time that my rent was paid in full: withhold_qualify_not_behind_in_rent_before_problem
-    datatype: yesnoradio
-    show if: withhold_qualify_landlord_knowledge
-  - The problem can be fixed without me permanently moving out: withhold_qualify_fixable_without_moveout
-    datatype: yesnoradio
-    show if: withhold_qualify_has_problem
 terms:
   risk to health or safety: |
     A problem may put your health or safety at risk. For example, your home may have no heat in winter. An inspector can tell you what the state housing code requires.
@@ -125,13 +119,24 @@ help:
   content: |
     Read more on [MassLegalHelp.org](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs)
 ---
+id: landlord notice and repairs
+question: |
+  What does your landlord know about the problem?
+fields:
+  - Does your landlord know about the problem?: withhold_qualify_landlord_knowledge
+    datatype: yesnoradio
+  - Were you up to date on rent when your landlord learned about it?: withhold_qualify_not_behind_in_rent_before_problem
+    datatype: yesnoradio
+  - Can the problem be fixed without you moving out for good?: withhold_qualify_fixable_without_moveout
+    datatype: yesnoradio
+---
 id: protecting self with rent withholding
 question: |
   Protecting yourself when you withhold rent
 subquestion: |
   Before you hold back rent, consider asking a local housing inspector to visit your home. Keep photos and copies of your repair requests.
 
-  Your landlord may try to evict you. A judge can order you to pay some or all of the rent you hold back. If you can, keep that money in a separate account.
+  A tenant group or housing lawyer can help you weigh your options. Your landlord may try to evict you. A judge can order you to pay some or all of the rent you hold back. If you can, keep that money in a separate account.
 
   [Read about your repair options](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs) or [find a tenant lawyer](https://masslrf.org/en/triage/start/housing).
 continue button field: withhold_rent_education
@@ -140,40 +145,15 @@ id: should I withhold rent
 question: |
   Should I withhold rent?
 subquestion: |
-  Withholding rent can be a good way to get your landlord's attention but
-  it can also have risks.
-  
-  Below are some factors that may make withholding rent a good idea or a bad
-  idea for your situation. The choice is yours.
-  
-  Look over the list below carefully and answer as well as you can.
+  Think about when you told your landlord and what they have done since then.
 fields:
   - My landlord refuses to fix the problem, or they are taking too long to fix it: withhold_suggested_landlord_refusing
     datatype: yesnoradio
   - I have given my landlord a {reasonable} amount of time to fix the problem: withhold_suggested_reasonable_time
     datatype: yesnoradio
-  - A housing inspector has told my landlord to fix the problem: withhold_suggested_inspector
-    datatype: yesnoradio
-  - My landlord missed the inspector’s deadline for repairs: withhold_suggested_inspector_time_expired
-    datatype: yesnoradio
-    show if: withhold_suggested_inspector
-  - I can work together with other tenants in my building: withhold_suggested_other_tenants
-    datatype: yesnoradio
-  - I can work with a {tenant organizing union}: withhold_suggested_organize
-    datatype: yesnoradio
-  - I can talk to a lawyer: withhold_suggested_lawyer
-    datatype: yesnoradio
-  - I can put the money into a separate bank account: withhold_suggested_escrow_possible
-    datatype: yesnoradio
-  - I am able to risk my landlord filing an eviction case against me: withhold_suggested_eviction_risk
-    datatype: yesnoradio    
 terms:
   reasonable: |
     How long a repair can wait depends on the risk to your health or safety. Check any deadline in the inspector’s order.
-  tenant organizing union: |
-    A tenant's union, like City Life/Vida Urbana, or Lynn Tenants United, 
-    may be a good resource to help you stand up to your landlord. Not all
-    tenants have a local tenant's union.
 ---
 id: kickout withholding not right choice
 decoration: bell
@@ -240,6 +220,12 @@ review:
   - Edit: withhold_housing_type
     button: |
       Your home and the need for repairs
+  - Edit: withhold_qualify_problem_is_serious
+    button: |
+      Safety and who caused the problem
+  - Edit: withhold_qualify_landlord_knowledge
+    button: |
+      Notice to your landlord and rent payments
   - Edit: withhold_suggested_reasonable_time
     button: |
       Time your landlord has had to fix the problem
