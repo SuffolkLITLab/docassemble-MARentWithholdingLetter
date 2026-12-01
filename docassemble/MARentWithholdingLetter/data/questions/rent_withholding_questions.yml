@@ -17,9 +17,9 @@ content: Tell your landlord you plan to withhold rent
 mandatory: True
 code: |
   interview_metadata # make sure we initialize the object
-  if not defined("interview_metadata['Rent_Withholding_Letter']"):
-    interview_metadata.initializeObject('Rent_Withholding_Letter')
-  interview_metadata['Rent_Withholding_Letter'].update({
+  if not defined("interview_metadata['rent_withholding_letter']"):
+    interview_metadata.initializeObject('rent_withholding_letter')
+  interview_metadata['rent_withholding_letter'].update({
     'title': 'Tenant Rent Withholding Letter',
     'short title': 'Rent Withholding Letter',
     'description': 'Tell a Massachusetts landlord about your plan to withhold rent for serious problems.',
@@ -33,8 +33,8 @@ code: |
     'categories': [
       'Housing',
     ],
-    'logic block variable': 'Rent_Withholding_Letter',
-    'attachment block variable': 'Rent_Withholding_Letter_attachment',
+    'logic block variable': 'rent_withholding_letter',
+    'attachment block variable': 'rent_withholding_letter_attachment',
     'typical role': 'plaintiff',
   })
 ---
@@ -42,13 +42,13 @@ features:
   navigation: True
 ---
 sections:
-  - review_Rent_Withholding_Letter: Review your answers
+  - review_rent_withholding_letter: Review your answers
 ---
 objects:
   - users: ALPeopleList.using(ask_number=True, target_number=1)
   - other_parties: ALPeopleList.using(ask_number=True, target_number=1)
 ---
-id: interview_order_Rent_Withholding_Letter
+id: interview_order_rent_withholding_letter
 code: |
   # This is a placeholder to control logic flow in this interview
   # Set the allowed courts for this interview
@@ -59,10 +59,10 @@ code: |
   withhold_suggested_reasonable_time
   if not (withhold_suggested_landlord_refusing and withhold_suggested_reasonable_time):
     withholding_kickout
-  nav.set_section('review_Rent_Withholding_Letter')
+  nav.set_section('review_rent_withholding_letter')
   user_role = 'plaintiff'
   repairs_request_date
-  rent_withholding_conditions  
+  rent_withholding_conditions
   set_progress(12.5)
   # Set the answer file name.
   set_parts(subtitle=str(users))
@@ -75,12 +75,12 @@ code: |
   other_parties[0].address.address
   # Save (anonymized) interview statistics.
   store_variables_snapshot(data={'zip': users[0].address.zip})
-  interview_order_Rent_Withholding_Letter = True
+  interview_order_rent_withholding_letter = True
 ---
 comment: |
   This question is used to introduce your interview. Please customize
 id: Tenant Rent Withholding Letter
-continue button field: Rent_Withholding_Letter_intro
+continue button field: rent_withholding_letter_intro
 question: |
   Tell your landlord that you are withholding rent
 subquestion: |
@@ -91,7 +91,7 @@ question: |
   Am I ready to withhold rent?
 subquestion: |
   For this letter, you must rent a home in Massachusetts. Hotels and motels do not qualify. If you rent in a rooming house, you must have lived there for at least 3 months in a row.
-  
+
   A judge may decide if you are right or if your landlord is right.
 fields:
   - Does your home fit the rules above?: withhold_housing_type
@@ -191,20 +191,20 @@ fields:
   - Landlord's full name: other_parties[0].name.first
 ---
 objects:
-  - Rent_Withholding_Letter_attachment: ALDocument.using(title="Rent Withholding Letter", filename="rent_withholding_letter")
+  - rent_withholding_letter_attachment: ALDocument.using(title="Rent Withholding Letter", filename="rent-withholding-letter")
 
 ---
 attachment:
-    variable name: Rent_Withholding_Letter_attachment[i]
+    variable name: rent_withholding_letter_attachment[i]
     name: Rent Withholding Letter
-    filename: Rent_Withholding_Letter
+    filename: rent-withholding-letter
     docx template file: rent_withholding_letter.docx
 ---
-id: Rent_Withholding_Letter review screen
-event: review_Rent_Withholding_Letter
+id: rent_withholding_letter review screen
+event: review_rent_withholding_letter
 question: |
-  Edit your answers below  
-review: 
+  Edit your answers below
+review:
   - Edit: rent_withholding_conditions
     button: |
       Conditions:
@@ -241,6 +241,3 @@ review:
     button: |
       Your landlord’s address:
       ${ other_parties[0].address.address }
-
-
-

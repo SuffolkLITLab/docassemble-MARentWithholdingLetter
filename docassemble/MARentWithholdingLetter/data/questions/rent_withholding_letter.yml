@@ -32,14 +32,14 @@ metadata:
   original_form: https://www.masslegalhelp.org/sites/default/files/2025-04/Form%2012.Rent%20W-holdg%20Ltr%202025.pdf
 ---
 include:
-  - tenant_rent_withholding_letter.yml
+  - rent_withholding_questions.yml
 ---
 mandatory: True
 id: main_order_tenant_rent_withholding_letter
 code: |
-  al_intro_screen 
-  Rent_Withholding_Letter_intro
-  interview_order_Rent_Withholding_Letter  
+  al_intro_screen
+  rent_withholding_letter_intro
+  interview_order_rent_withholding_letter
   if not (withhold_housing_type and withhold_qualify_has_problem and withhold_qualify_problem_is_serious
           and withhold_qualify_problem_not_tenants_fault and withhold_qualify_not_tenants_control
           and withhold_qualify_landlord_knowledge and withhold_qualify_not_behind_in_rent_before_problem
@@ -57,38 +57,38 @@ code: |
     str(today()),
   ]
   if defined("users[0].signature") and (not defined("signed_answers") or current_signature_answers != signed_answers):
-    undefine("users[0].signature", "users[0].typed_signature", "basic_questions_signature_flow", "Rent_Withholding_Letter_preview_question")
+    undefine("users[0].signature", "users[0].typed_signature", "basic_questions_signature_flow", "rent_withholding_letter_preview_question")
   signed_answers = current_signature_answers
-  Rent_Withholding_Letter_preview_question
+  rent_withholding_letter_preview_question
   basic_questions_signature_flow
   users[0].signature
-  download_Rent_Withholding_Letter
+  download_rent_withholding_letter
 ---
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[Rent_Withholding_Letter_attachment], filename="rent_withholding_letter", title="Your letter")
-  - al_recipient_bundle: ALDocumentBundle.using(elements=[Rent_Withholding_Letter_attachment], filename="rent_withholding_letter", title="Your letter")
+  - al_user_bundle: ALDocumentBundle.using(elements=[rent_withholding_letter_attachment], filename="rent-withholding-letter", title="Your letter")
+  - al_recipient_bundle: ALDocumentBundle.using(elements=[rent_withholding_letter_attachment], filename="rent-withholding-letter", title="Your letter")
 ---
 id: Review your form before you sign it
-continue button field: Rent_Withholding_Letter_preview_question
+continue button field: rent_withholding_letter_preview_question
 question: |
   Review your form before you sign it
 subquestion: |
-  Read your letter before you sign. [Change an answer](${ url_action('review_Rent_Withholding_Letter') }).
-  
+  Read your letter before you sign. [Change an answer](${ url_action('review_rent_withholding_letter') }).
+
    ${ al_recipient_bundle.as_pdf(key='preview') }
 ---
 progress: 100
-event: download_Rent_Withholding_Letter
-id: download_Rent_Withholding_Letter
+event: download_rent_withholding_letter
+id: download_rent_withholding_letter
 question: |
   Your letter is ready to send
 subquestion: |
   Send the signed letter to your landlord. Keep a copy and note when you sent it. Set aside the rent in case you need to pay it later.
 
-  [Change an answer](${ url_action('review_Rent_Withholding_Letter') }).
+  [Change an answer](${ url_action('review_rent_withholding_letter') }).
 
   ${ al_user_bundle.download_list_html() }
   ${ al_user_bundle.send_button_html() }
 ---
 code: |
-  Rent_Withholding_Letter_attachment.enabled = True
+  rent_withholding_letter_attachment.enabled = True

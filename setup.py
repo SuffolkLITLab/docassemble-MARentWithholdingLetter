@@ -42,7 +42,7 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
                 out.setdefault(package, []).append(prefix+name)
     return out
 
-setup(name='docassemble.RentWitholdingLetter',
+setup(name='docassemble.MARentWithholdingLetter',
       version='0.5',
       description='Tell your landlord why you plan to hold back rent for serious problems in your home. Withholding rent can put you at risk of eviction.',
       long_description=open('README.md', encoding='utf-8').read(),
@@ -50,10 +50,10 @@ setup(name='docassemble.RentWitholdingLetter',
       author='Cherise Baranadao',
       author_email='cbarandao@suffolk.edu',
       license='The MIT License (MIT)',
-      url='https://github.com/SuffolkLITLab/docassemble-RentWitholdingLetter',
+      url='https://github.com/SuffolkLITLab/docassemble-MARentWithholdingLetter',
       packages=find_namespace_packages(),
       install_requires=['docassemble.AssemblyLine>=2.0.19', 'docassemble.MassAccess'],
       zip_safe=False,
-      package_data=find_package_data(where='docassemble/RentWitholdingLetter/', package='docassemble.RentWitholdingLetter'),
+      package_data=find_package_data(where='docassemble/MARentWithholdingLetter/', package='docassemble.MARentWithholdingLetter'),
      )
 
