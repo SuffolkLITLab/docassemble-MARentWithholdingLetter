@@ -127,8 +127,9 @@ fields:
     datatype: yesnoradio
   - Were you up to date on rent when your landlord learned about it?: withhold_qualify_not_behind_in_rent_before_problem
     datatype: yesnoradio
-  - Can the problem be fixed without you moving out for good?: withhold_qualify_fixable_without_moveout
+  - Can they fix the problem while you still live there?: withhold_qualify_fixable_without_moveout
     datatype: yesnoradio
+    help: Choose Yes if you only need to leave for work to remove or cover dangerous lead.
 ---
 id: protecting self with rent withholding
 question: |
@@ -198,6 +199,7 @@ attachment:
     variable name: rent_withholding_letter_attachment[i]
     name: Rent Withholding Letter
     filename: rent-withholding-letter
+    tagged pdf: True
     docx template file: rent_withholding_letter.docx
 ---
 id: rent_withholding_letter review screen

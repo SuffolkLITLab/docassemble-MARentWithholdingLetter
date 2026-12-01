@@ -83,11 +83,11 @@ id: download_rent_withholding_letter
 question: |
   Your letter is ready to send
 subquestion: |
-  Send the signed letter to your landlord. Keep a copy and note when you sent it. Set aside the rent in case you need to pay it later.
+  Send the signed letter to your landlord. Keep a copy and note when you sent it. Set aside the rent in case you need to pay it later. [Read about holding back rent on MassLegalHelp](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs).
 
   [Change an answer](${ url_action('review_rent_withholding_letter') }).
 
-  ${ al_user_bundle.download_list_html() }
+  ${ al_user_bundle.download_list_html(format="docx") }
   ${ al_user_bundle.send_button_html() }
 ---
 code: |
